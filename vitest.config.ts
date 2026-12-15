@@ -1,5 +1,5 @@
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
-  test: { environment: 'node', coverage: { reporter: ['text', 'json', 'html'] } }
+  test: { include: ['tests/rules/**/*.test.ts'], environment: 'node', coverage: { reporter: ['text', 'json', 'html'] } }
 })

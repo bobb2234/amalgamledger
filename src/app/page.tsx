@@ -167,10 +167,12 @@ export default function Home() {
           </div>
           <form
             className="flex flex-col gap-3 sm:flex-row"
-            action="#"
+            action="/api/waitlist"
+            method="post"
           >
             <input
               aria-label="Email"
+              name="email"
               type="email"
               required
               placeholder="work@email.com"

@@ -12,7 +12,9 @@
     "format": "prettier --write .",
     "supabase:start": "supabase start",
     "supabase:stop": "supabase stop",
-    "supabase:reset": "supabase db reset"
+    "supabase:reset": "supabase db reset",
+    "test:e2e": "playwright test",
+    "seed:demo": "npx tsx scripts/seed-demo.ts"
   },
   "dependencies": {
     "@faker-js/faker": "^10.6.0",
@@ -55,6 +57,7 @@
     "prettier-plugin-tailwindcss": "^0.8.1",
     "supabase": "^3.6.0",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
     "typescript": "^5",
     "vitest": "^3.2.4"
   }
