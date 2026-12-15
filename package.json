@@ -14,6 +14,7 @@
     "supabase:stop": "supabase stop",
     "supabase:reset": "supabase db reset",
     "test:e2e": "playwright test",
+    "verify:hosted": "tsx scripts/verify-hosted.ts",
     "seed:demo": "npx tsx scripts/seed-demo.ts"
   },
   "dependencies": {
