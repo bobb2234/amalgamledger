@@ -4,6 +4,7 @@ import { validateCleaner } from '../../src/lib/rules/cleaners'
 import { validateOtcr, isGenerationAllowed } from '../../src/lib/rules/otcr/validate'
 import { determineClinicStatus } from '../../src/lib/rules/status/clinic-status'
 import { routeAuthority } from '../../src/lib/rules/jurisdiction/route-authority'
+import { getOverlay } from '../../src/lib/rules/overlays'
 
 const baseClinic = {
   name: 'Test Dental', addressLine1: '1 Main St', city: 'Test', state: 'TX', zip: '75001',
@@ -89,5 +90,13 @@ describe('authority routing', () => {
   })
   it('uses the California overlay skeleton', () => {
     expect(routeAuthority({ state: 'CA', receivesSewerBill: true }).overlayKey).toBe('ca')
+  })
+})
+
+describe('jurisdiction overlay verification', () => {
+  it('keeps state overlays unverified', () => {
+    expect(getOverlay('ca').verified).toBe(false)
+    expect(getOverlay('ny').verified).toBe(false)
+    expect(getOverlay('wa').verified).toBe(false)
   })
 })
