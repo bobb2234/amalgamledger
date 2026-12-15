@@ -17,9 +17,15 @@ export function LoginForm() {
     setError(null)
     const supabase = createSupabaseBrowserClient()
     const { error: signInError } = await supabase.auth.signInWithPassword({ email, password })
-    if (signInError) setError(signInError.message)
-    else router.push('/dashboard')
-    setLoading(false)
+    if (signInError) { setError(signInError.message); setLoading(false); return }
+
+    const { data: memberships } = await supabase.from('memberships').select('org_id').limit(1)
+    if (!memberships?.length) {
+      const { error: workspaceError } = await supabase.rpc('create_workspace', { p_name: 'My Dental Organization', p_org_type: 'practice' })
+      if (workspaceError) { setError(workspaceError.message); setLoading(false); return }
+    }
+
+    router.push('/dashboard')
   }
 
   return (

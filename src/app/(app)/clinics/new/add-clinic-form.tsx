@@ -1,13 +1,40 @@
 'use client'
 
 import { useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { createSupabaseBrowserClient } from '@/lib/supabase/browser'
 
 export function AddClinicForm() {
+  const router = useRouter()
   const [status, setStatus] = useState<string | null>(null)
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    setStatus('Clinic validation is ready. Supabase connection is required to save.')
+    setStatus('Saving clinic…')
+    const form = new FormData(event.currentTarget)
+    const supabase = createSupabaseBrowserClient()
+    const { data: { user } } = await supabase.auth.getUser()
+    if (!user) { setStatus('Sign in to save a clinic.'); return }
+
+    const { data: membership, error: membershipError } = await supabase.from('memberships').select('org_id').eq('user_id', user.id).limit(1).maybeSingle()
+    if (membershipError || !membership) { setStatus(membershipError?.message ?? 'No workspace found. Sign in again.'); return }
+
+    const state = String(form.get('state') ?? '').trim().toUpperCase()
+    const { data, error } = await supabase.from('clinics').insert({
+      org_id: membership.org_id,
+      external_id: String(form.get('externalId') ?? '').trim() || null,
+      name: String(form.get('name') ?? '').trim(),
+      address_line1: String(form.get('address') ?? '').trim(),
+      city: String(form.get('city') ?? '').trim(),
+      state,
+      zip: String(form.get('zip') ?? '').trim(),
+      practice_profile: String(form.get('practiceProfile') ?? 'places_or_removes'),
+      wastewater_destination: String(form.get('wastewaterDestination') ?? 'potw'),
+    }).select('id').single()
+
+    if (error) { setStatus(error.message); return }
+    setStatus('Clinic saved.')
+    router.push(`/clinics/${data.id}`)
   }
 
   return (

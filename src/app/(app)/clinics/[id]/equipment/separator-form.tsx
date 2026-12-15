@@ -1,10 +1,32 @@
 'use client'
 
 import { useState } from 'react'
+import { createSupabaseBrowserClient } from '@/lib/supabase/browser'
 
-export function SeparatorForm() {
+export function SeparatorForm({ clinicId }: { clinicId: string }) {
   const [message, setMessage] = useState<string | null>(null)
-  function submit(event: React.FormEvent<HTMLFormElement>) { event.preventDefault(); setMessage('Separator details validated locally. Connect Supabase to persist.') }
+
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setMessage('Saving separator…')
+    const form = new FormData(event.currentTarget)
+    const supabase = createSupabaseBrowserClient()
+    const { data: clinic } = await supabase.from('clinics').select('org_id').eq('id', clinicId).single()
+    if (!clinic) { setMessage('Clinic not found or access denied.'); return }
+
+    const { error } = await supabase.from('separators').insert({
+      org_id: clinic.org_id,
+      clinic_id: clinicId,
+      make: String(form.get('make') ?? '').trim(),
+      model: String(form.get('model') ?? '').trim(),
+      certification: String(form.get('certification') ?? 'unknown'),
+      installed_on: String(form.get('installedOn') ?? ''),
+      grandfathered: form.get('grandfathered') === 'on',
+    })
+
+    setMessage(error?.message ?? 'Separator saved.')
+  }
+
   return (
     <form onSubmit={submit} className="mt-8 rounded-xl border border-[var(--border)] bg-white p-6 shadow-sm">
       <div className="grid gap-5 sm:grid-cols-2">
