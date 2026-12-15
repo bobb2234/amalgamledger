@@ -1,0 +1,3 @@
+export default function ManifestsPage() {
+  return <main className="min-h-screen bg-[var(--bg)] p-6 md:p-10"><div className="mx-auto max-w-4xl"><p className="text-sm font-semibold text-[var(--primary)]">Recycling records</p><h1 className="mt-1 text-3xl font-semibold">Manifest vault</h1><div className="mt-8 rounded-xl border border-[var(--border)] bg-white p-6"><label className="text-sm font-medium">Upload manifest<input type="file" accept="application/pdf,image/jpeg,image/png" className="mt-3 block w-full text-sm" /></label><p className="mt-4 text-xs text-[var(--muted)]">Do not upload documents containing patient information.</p></div></div></main>
+}
