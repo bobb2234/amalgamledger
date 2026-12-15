@@ -1,0 +1,3 @@
+export default function PrivacyPage() {
+  return <main className="mx-auto min-h-screen max-w-3xl px-6 py-16"><h1 className="text-4xl font-semibold">Privacy</h1><div className="mt-8 space-y-5 text-sm leading-7 text-[var(--muted)]"><p>AmalgamLedger is designed for compliance records, not patient records.</p><p>Do not upload files containing patient information or protected health information. Uploaded documents may include facility, staff, filing, and maintenance information.</p><p>Data storage is organization-scoped and protected by Supabase authentication and row-level security.</p></div></main>
+}
